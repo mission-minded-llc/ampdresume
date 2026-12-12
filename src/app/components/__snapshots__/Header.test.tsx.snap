@@ -3,14 +3,14 @@
 exports[`Header component matches snapshot 1`] = `
 <div>
   <header
-    class="MuiBox-root css-1ykbfkf"
+    class="MuiBox-root css-gysa1m"
   >
     <div
       class="MuiBox-root css-vxcmzt"
     >
       <button
         aria-label="menu"
-        class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorInherit MuiIconButton-edgeStart MuiIconButton-sizeMedium css-8f3wy8-MuiButtonBase-root-MuiIconButton-root"
+        class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorInherit MuiIconButton-edgeStart MuiIconButton-sizeMedium css-1ca3ap7-MuiButtonBase-root-MuiIconButton-root"
         data-testid="NavPrimaryMenuIcon"
         data-tour-id="nav-menu-button"
         tabindex="0"

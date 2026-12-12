@@ -20,15 +20,15 @@ export const ThemeAppearanceToggle = () => {
 
   return (
     <Box
-      sx={(theme) => ({
+      sx={{
         display: "flex",
         alignItems: "center",
         height: "50px",
-        backgroundColor: isResumePage ? "transparent" : theme.palette.background.default,
+        backgroundColor: "transparent",
         marginRight: isDesktop && !isResumePage ? "1em" : 0,
-        padding: "0 1em",
-        borderRadius: 999,
-      })}
+        padding: "0 0.75em",
+        borderRadius: "8px",
+      }}
     >
       <Icon icon="solar:sun-bold" />
       <Switch checked={themeAppearance === "dark"} onChange={toggleThemeAppearance} />

@@ -3,12 +3,19 @@
 import { signIn } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { Box, Button, Divider, TextField, Typography } from "@mui/material";
+import { glassSurface } from "@/app/theme/createAppTheme";
 import { Icon } from "@iconify/react";
 import * as Sentry from "@sentry/react";
 import { LoadingOverlay } from "@/components/LoadingOverlay";
 import { safeCallbackUrl } from "@/lib/safeCallbackUrl";
 
-export function SignIn() {
+/**
+ * Email and social sign-in. Hiring visitors see that the next screen is the resume pool.
+ *
+ * @param destination Where sign-in returns. `recruit` opens the hiring desk.
+ * @returns The sign-in form.
+ */
+export function SignIn({ destination = "resume" }: { destination?: "resume" | "recruit" }) {
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -48,31 +55,32 @@ export function SignIn() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          bgcolor: "background.default",
-          p: 3,
+          bgcolor: "transparent",
+          py: { xs: 6, sm: 10 },
+          px: 3,
         }}
       >
         <Box
           component="form"
           onSubmit={handleSubmit}
-          sx={{
+          sx={(theme) => ({
             display: "flex",
             flexDirection: "column",
             gap: 2,
             width: "100%",
             maxWidth: 400,
-            bgcolor: "background.paper",
-            boxShadow: 3,
-            borderRadius: "24px",
+            borderRadius: "10px",
             p: { xs: 3, sm: 4 },
-            border: (theme) => `1px solid ${theme.palette.divider}`,
-          }}
+            ...glassSurface(theme.palette.mode, "overlay"),
+          })}
         >
           <Typography variant="h5" component="h1" sx={{ fontWeight: 750, textAlign: "center" }}>
-            Sign In
+            {destination === "recruit" ? "Sign in to search" : "Sign In"}
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mt: -1, textAlign: "center" }}>
-            Magic link or social — it&apos;s free either way.
+            {destination === "recruit"
+              ? "Then you'll open the resume pool. It only includes people who opted in to be found."
+              : "Magic link or social — it's free either way."}
           </Typography>
           <TextField
             type="email"

@@ -31,7 +31,7 @@ describe("OnboardingCoachActions", () => {
     );
   });
 
-  it("keeps other primary actions orange without a checkmark", () => {
+  it("keeps other primary actions purple without a checkmark", () => {
     renderActions("welcome");
 
     const next = screen.getByTestId("OnboardingNext");

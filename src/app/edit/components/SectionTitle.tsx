@@ -8,10 +8,10 @@ export const SectionTitle = ({ title }: { title: string }) => (
     <Box
       sx={{
         mt: 1.5,
-        width: 56,
-        height: 5,
-        borderRadius: 999,
-        background: "linear-gradient(90deg, #AE00FF, #FF8C28)",
+        width: 40,
+        height: 3,
+        borderRadius: "2px",
+        backgroundColor: "primary.main",
       }}
     />
   </Box>

@@ -81,7 +81,7 @@ export const OnboardingSpotlight = ({
             left: rect.left,
             width: rect.width,
             height: rect.height,
-            borderRadius: rounded ? 3 : 0,
+            borderRadius: rounded ? "8px" : 0,
             boxShadow: (theme) =>
               `0 0 0 1.5px ${alpha(theme.palette.secondary.main, 0.7)}, 0 0 0 5px ${alpha(theme.palette.secondary.main, 0.16)}`,
             pointerEvents: "none",

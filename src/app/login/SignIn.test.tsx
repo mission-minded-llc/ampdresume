@@ -25,6 +25,14 @@ describe("SignIn", () => {
     expect(getByText("Sign in with Email")).toBeInTheDocument();
     expect(getByText("Google")).toBeInTheDocument();
     expect(getByText("LinkedIn")).toBeInTheDocument();
+    expect(getByText("Sign In")).toBeInTheDocument();
+  });
+
+  it("explains the resume pool when the visitor is hiring", () => {
+    const { getByRole, getByText } = render(<SignIn destination="recruit" />);
+
+    expect(getByRole("heading", { name: "Sign in to search" })).toBeInTheDocument();
+    expect(getByText(/opted in to be found/)).toBeInTheDocument();
   });
 
   it("handles form submission", async () => {

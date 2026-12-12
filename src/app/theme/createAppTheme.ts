@@ -1,72 +1,233 @@
 import { createTheme, PaletteMode, Shadows } from "@mui/material/styles";
 
 export const appBrand = {
-  orange: "#FF8C28",
-  purple: "#AE00FF",
-  yellow: "#FFEE00",
-  lavender: "#F2D7FF",
+  purple: "#6D28D9",
+  purpleSoft: "#C4B5FD",
+  lavender: "#EDE9FE",
+  canvas: "#F7F6FC",
+  ink: "#1C1726",
 } as const;
 
-const softShadows = [
-  "none",
-  "0 2px 8px rgba(42, 36, 48, 0.05)",
-  "0 4px 14px rgba(42, 36, 48, 0.07)",
-  "0 8px 24px rgba(42, 36, 48, 0.08)",
-  "0 12px 32px rgba(42, 36, 48, 0.1)",
-  "0 16px 40px rgba(42, 36, 48, 0.12)",
-  "0 20px 48px rgba(42, 36, 48, 0.14)",
-  "0 24px 56px rgba(42, 36, 48, 0.16)",
-  "0 28px 64px rgba(42, 36, 48, 0.18)",
-  "0 32px 72px rgba(42, 36, 48, 0.2)",
-  "0 36px 80px rgba(42, 36, 48, 0.22)",
-  "0 40px 88px rgba(42, 36, 48, 0.24)",
-  "0 44px 96px rgba(42, 36, 48, 0.26)",
-  "0 48px 104px rgba(42, 36, 48, 0.28)",
-  "0 52px 112px rgba(42, 36, 48, 0.3)",
-  "0 56px 120px rgba(42, 36, 48, 0.32)",
-  "0 60px 128px rgba(42, 36, 48, 0.34)",
-  "0 64px 136px rgba(42, 36, 48, 0.36)",
-  "0 68px 144px rgba(42, 36, 48, 0.38)",
-  "0 72px 152px rgba(42, 36, 48, 0.4)",
-  "0 76px 160px rgba(42, 36, 48, 0.42)",
-  "0 80px 168px rgba(42, 36, 48, 0.44)",
-  "0 84px 176px rgba(42, 36, 48, 0.46)",
-  "0 88px 184px rgba(42, 36, 48, 0.48)",
-  "0 92px 192px rgba(42, 36, 48, 0.5)",
-] as unknown as Shadows;
+/** Brand chrome for the product, or a white and gray frame around a resume. */
+export type ChromeTone = "brand" | "neutral";
+
+declare module "@mui/material/styles" {
+  interface Theme {
+    chromeTone?: ChromeTone;
+  }
+  interface ThemeOptions {
+    chromeTone?: ChromeTone;
+  }
+}
+
+type GlassStrength = "panel" | "overlay";
 
 /**
- * App chrome theme: warmer surfaces, generous radius, and pill-shaped actions.
- * Resume templates keep their own themes.
+ * Frosted surface for chrome that sits over the page.
+ * Neutral tone stays white and gray so it does not tint the resume behind it.
+ *
+ * @param mode Light or dark appearance. Controls the tint and the edge highlight.
+ * @param strength Overlay is more opaque for text-heavy layers such as the header and dialogs. Panel is a lighter frost for cards.
+ * @param tone Brand keeps the lavender frost. Neutral uses white and gray.
+ * @returns Style fields for background, blur, border, and shadow.
  */
-export function createAppTheme(mode: PaletteMode) {
+export function glassSurface(
+  mode: PaletteMode,
+  strength: GlassStrength = "panel",
+  tone: ChromeTone = "brand",
+) {
   const isDark = mode === "dark";
+  const isNeutral = tone === "neutral";
+  const backgroundColor =
+    strength === "overlay"
+      ? isDark
+        ? isNeutral
+          ? "rgba(28, 28, 28, 0.86)"
+          : "rgba(26, 23, 36, 0.8)"
+        : isNeutral
+          ? "rgba(255, 255, 255, 0.92)"
+          : "rgba(255, 255, 255, 0.78)"
+      : isDark
+        ? isNeutral
+          ? "rgba(38, 38, 38, 0.72)"
+          : "rgba(36, 31, 51, 0.62)"
+        : isNeutral
+          ? "rgba(255, 255, 255, 0.8)"
+          : "rgba(255, 255, 255, 0.55)";
+  const borderColor = isNeutral
+    ? isDark
+      ? "rgba(255, 255, 255, 0.14)"
+      : "rgba(0, 0, 0, 0.08)"
+    : isDark
+      ? "rgba(237, 233, 254, 0.16)"
+      : "rgba(255, 255, 255, 0.72)";
+  const boxShadow = isNeutral
+    ? isDark
+      ? "0 10px 30px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06)"
+      : "0 10px 28px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9)"
+    : isDark
+      ? "0 10px 30px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08)"
+      : "0 10px 28px rgba(48, 32, 84, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85)";
 
-  const linkColor = isDark ? "#E0B0FF" : "#7A2FBE";
-  const linkHover = isDark ? "#F0D4FF" : "#5C1F96";
+  return {
+    backgroundColor,
+    backgroundImage: "none",
+    backdropFilter: "blur(18px) saturate(1.4)",
+    WebkitBackdropFilter: "blur(18px) saturate(1.4)",
+    border: `1px solid ${borderColor}`,
+    boxShadow,
+  };
+}
+
+/**
+ * Builds the elevation scale with a single shadow color.
+ *
+ * @param rgb Comma-separated red, green, and blue for the shadow.
+ * @returns The Material UI shadow list.
+ */
+function softShadows(rgb: string) {
+  return [
+    "none",
+    ...Array.from({ length: 24 }, (_, index) => {
+      const step = index + 1;
+      const y = step * 2;
+      const blur = 6 + step * 4;
+      const alpha = Math.min(0.035 + step * 0.01, 0.24).toFixed(3);
+      return `0 ${y}px ${blur}px rgba(${rgb}, ${alpha})`;
+    }),
+  ] as unknown as Shadows;
+}
+
+/**
+ * Builds the app chrome theme.
+ * Brand pages use lavender surfaces and purple actions. Resume pages use a white and gray frame so the template colors stay in the document.
+ *
+ * @param mode Light or dark appearance for navigation, marketing, and editing.
+ * @param tone Brand for product pages. Neutral for the frame around a resume.
+ * @returns A Material UI theme for the app chrome.
+ */
+export function createAppTheme(mode: PaletteMode, tone: ChromeTone = "brand") {
+  const isDark = mode === "dark";
+  const isNeutral = tone === "neutral";
+
+  const linkColor = isNeutral
+    ? isDark
+      ? "#E4E4E7"
+      : "#3F3F46"
+    : isDark
+      ? appBrand.purpleSoft
+      : appBrand.purple;
+  const linkHover = isNeutral ? (isDark ? "#FFFFFF" : "#18181B") : isDark ? "#EDE9FE" : "#4C1D95";
+  const linkDecoration = isNeutral
+    ? isDark
+      ? "rgba(228, 228, 231, 0.5)"
+      : "rgba(63, 63, 70, 0.4)"
+    : isDark
+      ? "rgba(196, 181, 253, 0.5)"
+      : "rgba(109, 40, 217, 0.35)";
+  const canvas = isNeutral
+    ? isDark
+      ? "#141414"
+      : "#F5F5F5"
+    : isDark
+      ? "#1A1724"
+      : appBrand.canvas;
+  const paper = isNeutral ? (isDark ? "#1F1F1F" : "#FFFFFF") : isDark ? "#241F33" : "#FFFFFF";
+  const divider = isNeutral
+    ? isDark
+      ? "rgba(255, 255, 255, 0.12)"
+      : "rgba(0, 0, 0, 0.08)"
+    : isDark
+      ? "rgba(237, 233, 254, 0.1)"
+      : "rgba(28, 23, 38, 0.08)";
+  const primaryMain = isNeutral
+    ? isDark
+      ? "#E4E4E7"
+      : "#3F3F46"
+    : isDark
+      ? appBrand.purpleSoft
+      : appBrand.purple;
+  const primaryLight = isNeutral
+    ? isDark
+      ? "#2A2A2A"
+      : "#F4F4F5"
+    : isDark
+      ? "#342C48"
+      : appBrand.lavender;
+  const primaryDark = isNeutral ? (isDark ? "#FAFAFA" : "#18181B") : isDark ? "#A78BFA" : "#4C1D95";
+  const contrastText = isNeutral
+    ? isDark
+      ? "#141414"
+      : "#FFFFFF"
+    : isDark
+      ? appBrand.ink
+      : "#FFFFFF";
+  const textPrimary = isDark
+    ? isNeutral
+      ? "#F5F5F5"
+      : "#F6F4FB"
+    : isNeutral
+      ? "#171717"
+      : appBrand.ink;
+  const textSecondary = isDark
+    ? isNeutral
+      ? "rgba(245, 245, 245, 0.68)"
+      : "rgba(246, 244, 251, 0.68)"
+    : isNeutral
+      ? "#5C5C5C"
+      : "#625C70";
+  const visitedLink = isNeutral ? (isDark ? "#D4D4D8" : "#52525B") : isDark ? "#DDD6FE" : "#5B21B6";
+  const selection = isNeutral
+    ? isDark
+      ? "rgba(255, 255, 255, 0.18)"
+      : "rgba(0, 0, 0, 0.12)"
+    : isDark
+      ? "rgba(196, 181, 253, 0.28)"
+      : "rgba(109, 40, 217, 0.16)";
+  const containedHoverShadow = isNeutral
+    ? "rgba(0, 0, 0, 0.16)"
+    : isDark
+      ? "rgba(196, 181, 253, 0.28)"
+      : "rgba(109, 40, 217, 0.24)";
+  const backdrop = isNeutral
+    ? isDark
+      ? "rgba(0, 0, 0, 0.55)"
+      : "rgba(0, 0, 0, 0.28)"
+    : isDark
+      ? "rgba(16, 12, 24, 0.5)"
+      : "rgba(28, 23, 38, 0.25)";
+  const shadows = softShadows(isNeutral ? "0, 0, 0" : "48, 32, 84");
 
   return createTheme({
+    chromeTone: tone,
     palette: {
       mode,
       primary: {
-        main: isDark ? "#F4F0EA" : "#2A2430",
-        light: isDark ? "#3A3344" : "#FFF8F2",
+        main: primaryMain,
+        light: primaryLight,
+        dark: primaryDark,
+        contrastText,
       },
       secondary: {
-        main: appBrand.orange,
-        light: appBrand.purple,
-        dark: "#E06A10",
+        main: primaryMain,
+        light: primaryLight,
+        dark: primaryDark,
+        contrastText,
+      },
+      text: {
+        primary: textPrimary,
+        secondary: textSecondary,
       },
       background: {
-        default: isDark ? "#141118" : "#FFF8F3",
-        paper: isDark ? "#1E1A24" : "#FFFFFF",
+        default: canvas,
+        paper,
       },
-      divider: isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(42, 36, 48, 0.08)",
+      divider,
     },
     shape: {
-      borderRadius: 16,
+      borderRadius: 8,
     },
-    shadows: softShadows,
+    shadows,
     typography: {
       fontSize: 16,
       fontFamily: "var(--font-geist-sans), Arial, sans-serif",
@@ -96,24 +257,39 @@ export function createAppTheme(mode: PaletteMode) {
             scrollBehavior: "smooth",
           },
           body: {
-            backgroundColor: isDark ? "#141118" : "#FFF8F3",
+            backgroundColor: canvas,
+          },
+          "::selection": {
+            backgroundColor: selection,
+          },
+        },
+      },
+      MuiContainer: {
+        styleOverrides: {
+          root: {
+            paddingLeft: 24,
+            paddingRight: 24,
+            "@media (min-width: 600px)": {
+              paddingLeft: 32,
+              paddingRight: 32,
+            },
           },
         },
       },
       MuiButton: {
         styleOverrides: {
           root: {
-            borderRadius: 999,
-            paddingInline: 20,
+            borderRadius: 8,
+            paddingInline: 22,
             paddingBlock: 10,
             boxShadow: "none",
             "&:hover": {
-              boxShadow: softShadows[2],
+              boxShadow: "none",
             },
           },
           contained: {
             "&:hover": {
-              boxShadow: `0 8px 22px ${isDark ? "rgba(174, 0, 255, 0.28)" : "rgba(255, 140, 40, 0.28)"}`,
+              boxShadow: `0 8px 22px ${containedHoverShadow}`,
             },
           },
         },
@@ -121,7 +297,7 @@ export function createAppTheme(mode: PaletteMode) {
       MuiIconButton: {
         styleOverrides: {
           root: {
-            borderRadius: 14,
+            borderRadius: 8,
           },
         },
       },
@@ -129,39 +305,75 @@ export function createAppTheme(mode: PaletteMode) {
         styleOverrides: {
           root: {
             backgroundImage: "none",
-            borderRadius: 20,
+            borderRadius: 8,
           },
         },
       },
       MuiCard: {
         styleOverrides: {
           root: {
-            borderRadius: 20,
-            boxShadow: softShadows[2],
+            borderRadius: 8,
+            border: `1px solid ${divider}`,
+            boxShadow: shadows[1],
           },
         },
       },
       MuiDialog: {
         styleOverrides: {
           paper: {
-            borderRadius: 24,
+            ...glassSurface(mode, "overlay", tone),
+            borderRadius: 10,
+          },
+        },
+      },
+      MuiMenu: {
+        styleOverrides: {
+          paper: {
+            ...glassSurface(mode, "overlay", tone),
+            borderRadius: 8,
+          },
+        },
+      },
+      MuiPopover: {
+        styleOverrides: {
+          paper: {
+            ...glassSurface(mode, "overlay", tone),
+            borderRadius: 8,
+          },
+        },
+      },
+      MuiBackdrop: {
+        styleOverrides: {
+          root: {
+            backgroundColor: backdrop,
+            backdropFilter: "blur(6px)",
+            WebkitBackdropFilter: "blur(6px)",
           },
         },
       },
       MuiOutlinedInput: {
         styleOverrides: {
           root: {
-            borderRadius: 14,
+            borderRadius: 8,
+            backgroundColor: paper,
+          },
+        },
+      },
+      MuiListItem: {
+        styleOverrides: {
+          root: {
+            paddingTop: 12,
+            paddingBottom: 12,
           },
         },
       },
       MuiAccordion: {
         styleOverrides: {
           root: {
-            borderRadius: "16px !important",
+            borderRadius: "8px !important",
             boxShadow: "none",
-            border: `1px solid ${isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(42, 36, 48, 0.08)"}`,
-            backgroundColor: isDark ? "#1E1A24" : "#FFFFFF",
+            border: `1px solid ${divider}`,
+            backgroundColor: paper,
             "&:before": {
               display: "none",
             },
@@ -172,7 +384,7 @@ export function createAppTheme(mode: PaletteMode) {
       MuiChip: {
         styleOverrides: {
           root: {
-            borderRadius: 999,
+            borderRadius: 6,
             fontWeight: 600,
           },
         },
@@ -180,9 +392,8 @@ export function createAppTheme(mode: PaletteMode) {
       MuiDrawer: {
         styleOverrides: {
           paper: {
+            ...glassSurface(mode, "overlay", tone),
             borderRadius: 0,
-            border: "none",
-            boxShadow: softShadows[6],
           },
         },
       },
@@ -201,7 +412,7 @@ export function createAppTheme(mode: PaletteMode) {
           root: {
             color: linkColor,
             textDecoration: "underline",
-            textDecorationColor: isDark ? "rgba(224, 176, 255, 0.45)" : "rgba(122, 47, 190, 0.35)",
+            textDecorationColor: linkDecoration,
             textUnderlineOffset: "3px",
             "&:hover": {
               color: linkHover,
@@ -215,15 +426,13 @@ export function createAppTheme(mode: PaletteMode) {
             "& a": {
               color: linkColor,
               textDecoration: "underline",
-              textDecorationColor: isDark
-                ? "rgba(224, 176, 255, 0.45)"
-                : "rgba(122, 47, 190, 0.35)",
+              textDecorationColor: linkDecoration,
               textUnderlineOffset: "3px",
               "&:hover": {
                 color: linkHover,
               },
               "&:visited": {
-                color: isDark ? "#FFC48A" : "#C45A12",
+                color: visitedLink,
               },
             },
           },

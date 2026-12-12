@@ -1,6 +1,7 @@
 "use client";
 
 import { Box, Typography } from "@mui/material";
+import { glassSurface } from "@/app/theme/createAppTheme";
 import { MuiLink } from "@/components/MuiLink";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { useIsResumePage } from "@/hooks/useIsResumePage";
@@ -15,7 +16,18 @@ export const Footer = () => {
     <Box
       component="footer"
       sx={(theme) => ({
-        backgroundColor: theme.palette.background.paper,
+        ...(isResumePage
+          ? {
+              ...glassSurface(theme.palette.mode, "overlay", theme.chromeTone),
+              borderRadius: 0,
+              borderLeft: "none",
+              borderRight: "none",
+              borderBottom: "none",
+            }
+          : {
+              backgroundColor: theme.palette.background.paper,
+              borderTop: `1px solid ${theme.palette.divider}`,
+            }),
         position: isResumePage ? "fixed" : "relative",
         marginTop: "auto",
         height: "auto",
@@ -24,8 +36,6 @@ export const Footer = () => {
         bottom: 0,
         left: 0,
         width: "100%",
-        borderTop: `1px solid ${theme.palette.divider}`,
-        boxShadow: "0 -8px 28px rgba(42, 36, 48, 0.06)",
       })}
     >
       <Box
@@ -33,7 +43,7 @@ export const Footer = () => {
           width: "100%",
           display: "flex",
           flexDirection: isDesktop ? "row" : "column",
-          padding: "0.5em",
+          padding: { xs: 2, sm: 2.5 },
           justifyContent: "space-around",
           alignItems: "center",
           textAlign: "center",

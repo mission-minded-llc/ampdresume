@@ -3,24 +3,26 @@
 import { useState } from "react";
 import NextLink from "next/link";
 import { Box, Button, Chip, Container, Tab, Tabs, Theme, Typography } from "@mui/material";
+import ChevronRight from "@mui/icons-material/ChevronRight";
 import { visuallyHidden } from "@mui/utils";
 import { Icon } from "@iconify/react";
+import { glassSurface } from "@/app/theme/createAppTheme";
 import { MuiLink } from "@/components/MuiLink";
 import { LITERARY_DEMOS } from "@/constants/literaryDemos";
 import { VERTICAL_DEMO_GROUPS } from "@/constants/verticalDemos";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
+import { DemoResumeChip } from "./DemoResumeTag";
 import { ThemeAwareLogo } from "./ThemeAwareLogo";
 
 const LITERARY_TAB_ID = "literary";
 
 const demoCardSx = (theme: Theme) => ({
-  borderRadius: "16px",
-  border: `1px solid ${theme.palette.divider}`,
-  bgcolor: theme.palette.mode === "dark" ? "rgba(255,255,255,0.03)" : "#F7F2EC",
+  borderRadius: "8px",
+  ...glassSurface(theme.palette.mode),
   transition: "transform 0.2s ease, box-shadow 0.2s ease",
   "&:hover": {
-    transform: "translateY(-3px)",
-    boxShadow: theme.shadows[2],
+    transform: "translateY(-2px)",
+    boxShadow: theme.shadows[3],
   },
 });
 
@@ -121,12 +123,87 @@ const comingSoon = [
   },
 ];
 
+/**
+ * Separate path for people who are hiring, kept lighter than the resume actions.
+ *
+ * @param align Horizontal alignment of the hiring link under the main actions.
+ * @returns A link to search resumes from people who opted in.
+ */
+const RecruiterPoolLink = ({ align = "center" }: { align?: "left" | "center" }) => (
+  <Box
+    sx={{
+      mt: 2.5,
+      display: "flex",
+      justifyContent: align === "left" ? "flex-start" : "center",
+    }}
+  >
+    <MuiLink
+      href="/recruit"
+      aria-label="Hiring? Search the resume pool"
+      sx={(theme) => ({
+        display: "inline-flex",
+        alignItems: "center",
+        flexShrink: 0,
+        gap: 1.25,
+        pl: 1.25,
+        pr: 1,
+        py: 1,
+        borderRadius: "10px",
+        textAlign: "left",
+        textDecoration: "none",
+        color: "text.primary",
+        whiteSpace: "nowrap",
+        ...glassSurface(theme.palette.mode, "overlay"),
+        transition: "transform 0.2s ease, box-shadow 0.2s ease",
+        "&:hover": {
+          textDecoration: "none",
+          color: "text.primary",
+          transform: "translateY(-2px)",
+          boxShadow: theme.shadows[3],
+        },
+        "&:focus-visible": {
+          outline: `2px solid ${theme.palette.secondary.main}`,
+          outlineOffset: 3,
+        },
+      })}
+    >
+      <Icon icon="fluent-color:people-community-16" width={28} height={28} />
+      <Box component="span" sx={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
+        <Box
+          component="span"
+          sx={{
+            fontSize: "0.68rem",
+            fontWeight: 700,
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+            color: "text.secondary",
+            lineHeight: 1.2,
+          }}
+        >
+          Hiring
+        </Box>
+        <Box component="span" sx={{ fontWeight: 650, fontSize: "0.95rem", lineHeight: 1.3 }}>
+          Search the resume pool
+        </Box>
+      </Box>
+      <ChevronRight sx={{ color: "text.secondary", fontSize: 22 }} />
+    </MuiLink>
+  </Box>
+);
+
+/**
+ * Primary actions under a homepage pitch: edit or start a resume, and browse examples.
+ *
+ * @param userName Signed-in name, or null for a guest. Guests see the sign-up action.
+ * @param align Horizontal alignment of the buttons and the hiring link.
+ * @returns The resume actions and the hiring-desk link.
+ */
 const HeroCtas = ({
   userName,
-  showRecruiterLink = false,
+  align = "center",
 }: {
   userName: string | null;
-  showRecruiterLink?: boolean;
+  align?: "left" | "center";
 }) => {
   const actions = userName ? (
     <>
@@ -150,14 +227,166 @@ const HeroCtas = ({
 
   return (
     <Box>
-      <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.5, justifyContent: "center" }}>
+      <Box
+        sx={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: 1.5,
+          justifyContent: align === "left" ? "flex-start" : "center",
+        }}
+      >
         {actions}
       </Box>
-      {showRecruiterLink ? (
-        <Typography sx={{ mt: 2 }}>
-          <MuiLink href="/recruit">Hiring? Search the resume pool</MuiLink>
-        </Typography>
-      ) : null}
+      <RecruiterPoolLink align={align} />
+    </Box>
+  );
+};
+
+const heroResumeSkills = ["Go", "Kubernetes", "TypeScript", "AWS"];
+
+const heroResumeRoles = [
+  {
+    company: "Northline Control Systems",
+    title: "Staff Software Engineer",
+    dates: "2021 — Present",
+  },
+  {
+    company: "Harborline Software",
+    title: "Senior Software Engineer",
+    dates: "2019 — 2021",
+  },
+];
+
+/**
+ * Shows a live sample beside the hero so the page opens with a resume, not only a description.
+ *
+ * @returns A preview of Maya Chen's resume that opens her public page.
+ */
+const HeroResumeExample = () => {
+  const isDesktop = useIsDesktop();
+
+  return (
+    <Box sx={{ display: "flex", justifyContent: { xs: "flex-start", md: "flex-end" } }}>
+      <MuiLink
+        href="/r/maya-chen"
+        aria-label="View Maya Chen's example resume"
+        onClick={(event) => {
+          if (!isDesktop || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+            return;
+          }
+
+          event.preventDefault();
+          window.open("/r/maya-chen", "_blank", "noopener,noreferrer");
+        }}
+        sx={(theme) => ({
+          display: "block",
+          width: "100%",
+          maxWidth: 400,
+          p: 2.75,
+          borderRadius: "12px",
+          textAlign: "left",
+          textDecoration: "none",
+          color: "text.primary",
+          bgcolor: "background.paper",
+          border: "1px solid",
+          borderColor:
+            theme.palette.mode === "dark" ? "rgba(237,233,254,0.14)" : "rgba(109,40,217,0.1)",
+          boxShadow:
+            theme.palette.mode === "dark"
+              ? "0 24px 50px rgba(0,0,0,0.4)"
+              : "0 22px 50px rgba(48, 32, 84, 0.14)",
+          transition: "transform 0.2s ease, box-shadow 0.2s ease",
+          "&:hover": {
+            textDecoration: "none",
+            transform: "translateY(-4px)",
+            boxShadow: theme.shadows[8],
+          },
+        })}
+      >
+        <Box aria-hidden="true">
+          <Box
+            sx={{
+              width: 48,
+              height: 4,
+              mb: 2,
+              borderRadius: 999,
+              bgcolor: "primary.main",
+            }}
+          />
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "flex-start",
+              justifyContent: "space-between",
+              gap: 1.5,
+            }}
+          >
+            <Box>
+              <Typography
+                component="p"
+                sx={{
+                  m: 0,
+                  fontWeight: 750,
+                  fontSize: "1.35rem",
+                  letterSpacing: "-0.03em",
+                  lineHeight: 1.15,
+                }}
+              >
+                Maya Chen
+              </Typography>
+              <Typography
+                component="p"
+                sx={{ m: 0, mt: 0.75, fontWeight: 650, color: "text.secondary" }}
+              >
+                Staff Software Engineer
+              </Typography>
+              <Typography
+                component="p"
+                variant="body2"
+                sx={{ m: 0, mt: 0.5, color: "text.secondary" }}
+              >
+                Seattle, WA
+              </Typography>
+            </Box>
+            <DemoResumeChip />
+          </Box>
+          <Typography sx={{ mt: 2, lineHeight: 1.6, fontSize: "0.95rem" }}>
+            Builds distributed control planes for fleets that cannot pause for a region outage.
+          </Typography>
+          <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75, mt: 2 }}>
+            {heroResumeSkills.map((skill) => (
+              <Chip
+                key={skill}
+                label={skill}
+                size="small"
+                sx={{
+                  bgcolor: "primary.light",
+                  color: "text.primary",
+                  fontWeight: 650,
+                  height: 26,
+                }}
+              />
+            ))}
+          </Box>
+          <Box sx={{ mt: 2.5, display: "grid", gap: 1.5 }}>
+            {heroResumeRoles.map((role) => (
+              <Box key={role.company}>
+                <Typography sx={{ fontWeight: 700, lineHeight: 1.3 }}>{role.company}</Typography>
+                <Typography variant="body2" color="text.secondary">
+                  {role.title}
+                  <Box component="span" sx={{ mx: 0.75, opacity: 0.45 }}>
+                    ·
+                  </Box>
+                  {role.dates}
+                </Typography>
+              </Box>
+            ))}
+          </Box>
+          <Typography sx={{ mt: 2.5, color: "primary.main", fontWeight: 750, fontSize: "0.95rem" }}>
+            View this resume
+          </Typography>
+        </Box>
+      </MuiLink>
     </Box>
   );
 };
@@ -170,10 +399,8 @@ const JobApplicationMock = () => (
       maxWidth: 420,
       mx: "auto",
       p: 3,
-      borderRadius: "24px",
-      bgcolor: "background.paper",
-      border: `1px solid ${theme.palette.divider}`,
-      boxShadow: theme.shadows[3],
+      borderRadius: "10px",
+      ...glassSurface(theme.palette.mode, "overlay"),
     })}
   >
     <Typography variant="overline" sx={{ color: "text.secondary", letterSpacing: 1.2 }}>
@@ -189,14 +416,14 @@ const JobApplicationMock = () => (
           {field.label}
         </Typography>
         <Box
-          sx={(theme) => ({
+          sx={{
             px: 1.5,
             py: 1.1,
-            borderRadius: 2,
-            bgcolor: theme.palette.mode === "dark" ? "rgba(255,255,255,0.04)" : "#F7F2EC",
+            borderRadius: "8px",
+            bgcolor: "primary.light",
             color: "text.secondary",
             fontSize: "0.95rem",
-          })}
+          }}
         >
           {field.value}
         </Box>
@@ -210,10 +437,11 @@ const JobApplicationMock = () => (
         sx={{
           px: 1.5,
           py: 1.1,
-          borderRadius: 2,
-          border: "2px solid",
-          borderColor: "secondary.main",
-          background: "linear-gradient(135deg, rgba(174,0,255,0.12), rgba(255,140,40,0.14))",
+          borderRadius: "8px",
+          border: "1px solid",
+          borderColor: "primary.main",
+          bgcolor: (theme) =>
+            theme.palette.mode === "dark" ? "rgba(196,181,253,0.12)" : "rgba(109,40,217,0.08)",
           fontWeight: 650,
           display: "flex",
           alignItems: "center",
@@ -222,7 +450,7 @@ const JobApplicationMock = () => (
         }}
       >
         <span>ampdresume.com/r/you</span>
-        <Chip size="small" label="this one" color="secondary" />
+        <Chip size="small" label="this one" color="primary" />
       </Box>
     </Box>
   </Box>
@@ -243,11 +471,10 @@ export const HomePageView = ({ userName }: { userName: string | null }) => {
           px: { xs: 2, sm: 3 },
           pt: { xs: 4, sm: 6 },
           pb: { xs: 7, sm: 10 },
-          textAlign: "center",
           background:
             theme.palette.mode === "dark"
-              ? "radial-gradient(ellipse 80% 55% at 15% 0%, rgba(174,0,255,0.24), transparent 58%), radial-gradient(ellipse 70% 50% at 95% 10%, rgba(255,140,40,0.18), transparent 52%)"
-              : "radial-gradient(ellipse 80% 55% at 15% 0%, rgba(174,0,255,0.16), transparent 58%), radial-gradient(ellipse 70% 50% at 95% 10%, rgba(255,140,40,0.18), transparent 52%)",
+              ? "radial-gradient(ellipse 80% 55% at 12% 0%, rgba(196,181,253,0.2), transparent 58%), radial-gradient(ellipse 50% 40% at 100% 0%, rgba(109,40,217,0.22), transparent 52%)"
+              : "radial-gradient(ellipse 80% 55% at 12% -8%, rgba(109,40,217,0.12), transparent 58%), radial-gradient(ellipse 50% 42% at 100% 0%, rgba(196,181,253,0.5), transparent 55%)",
           "@keyframes ampDrift": {
             "0%, 100%": { transform: "translate3d(0, 0, 0)" },
             "50%": { transform: "translate3d(14px, -16px, 0)" },
@@ -262,82 +489,77 @@ export const HomePageView = ({ userName }: { userName: string | null }) => {
             borderRadius: "50%",
             top: 40,
             right: "12%",
-            background: "radial-gradient(circle, rgba(255,238,0,0.28), transparent 68%)",
+            background: "radial-gradient(circle, rgba(196,181,253,0.55), transparent 68%)",
             filter: "blur(8px)",
             animation: "ampDrift 9s ease-in-out infinite",
             pointerEvents: "none",
           }}
         />
-        <Container maxWidth="md" sx={{ position: "relative" }}>
-          <Box
-            component="h1"
-            sx={{
-              display: "flex",
-              justifyContent: "center",
-              overflow: "visible",
-              m: 0,
-              mx: "auto",
-              pl: 1,
-              maxWidth: { xs: 280, sm: 360 },
-            }}
-          >
-            <Box component="span" sx={visuallyHidden}>
-              Amp&apos;d Resume
-            </Box>
-            <ThemeAwareLogo hideDomain maxWidth="100%" />
-          </Box>
-          <Typography
-            component="p"
-            sx={{
-              mt: 1.5,
-              fontSize: { xs: "1.15rem", sm: "1.45rem" },
-              fontWeight: 650,
-              letterSpacing: "-0.02em",
-            }}
-          >
-            Your resume, alive on the web.
-          </Typography>
-          <Typography
-            color="text.secondary"
-            sx={{ mt: 1.5, mx: "auto", maxWidth: 560, lineHeight: 1.7 }}
-          >
-            A free interactive resume you can share in any application — plus a PDF when you need a
-            file. No website to maintain.
-          </Typography>
-          <Box sx={{ mt: 3 }} />
-          <HeroCtas userName={userName} showRecruiterLink />
+        <Container maxWidth="lg" sx={{ position: "relative" }}>
           <Box
             sx={{
-              mt: 3,
-              display: "flex",
-              flexWrap: "wrap",
-              gap: 1,
-              justifyContent: "center",
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.05fr) minmax(280px, 0.95fr)" },
+              gap: { xs: 5, md: 6 },
+              alignItems: "center",
             }}
           >
-            {["Free forever", "Hosted for you", "PDF export"].map((label) => (
+            <Box sx={{ textAlign: "left" }}>
               <Box
-                key={label}
-                component="span"
-                sx={(theme) => ({
-                  px: 1.5,
-                  py: 0.5,
-                  borderRadius: 999,
-                  fontSize: "0.85rem",
-                  fontWeight: 600,
-                  letterSpacing: "0.01em",
-                  color: "text.secondary",
-                  bgcolor:
-                    theme.palette.mode === "dark"
-                      ? "rgba(255,255,255,0.06)"
-                      : "rgba(42,36,48,0.06)",
-                  cursor: "default",
-                  userSelect: "none",
-                })}
+                component="h1"
+                sx={{
+                  display: "flex",
+                  justifyContent: "flex-start",
+                  overflow: "visible",
+                  m: 0,
+                  maxWidth: { xs: 240, sm: 300 },
+                }}
               >
-                {label}
+                <Box component="span" sx={visuallyHidden}>
+                  Amp&apos;d Resume
+                </Box>
+                <ThemeAwareLogo hideDomain maxWidth="100%" />
               </Box>
-            ))}
+              <Typography
+                component="p"
+                sx={{
+                  mt: 1.5,
+                  fontSize: { xs: "1.15rem", sm: "1.45rem" },
+                  fontWeight: 650,
+                  letterSpacing: "-0.02em",
+                }}
+              >
+                Your resume, alive on the web.
+              </Typography>
+              <Typography color="text.secondary" sx={{ mt: 1.5, maxWidth: 520, lineHeight: 1.7 }}>
+                A free interactive resume you can share in any application — plus a PDF when you
+                need a file. No website to maintain.
+              </Typography>
+              <Box sx={{ mt: 3 }} />
+              <HeroCtas userName={userName} align="left" />
+              <Typography
+                component="p"
+                color="text.secondary"
+                sx={{
+                  mt: 3,
+                  fontSize: "0.9rem",
+                  fontWeight: 500,
+                  letterSpacing: "0.01em",
+                }}
+              >
+                {["Free forever", "Hosted for you", "PDF export"].map((label, index) => (
+                  <Box component="span" key={label}>
+                    {index > 0 ? (
+                      <Box component="span" aria-hidden="true" sx={{ mx: 1.25, opacity: 0.45 }}>
+                        ·
+                      </Box>
+                    ) : null}
+                    {label}
+                  </Box>
+                ))}
+              </Typography>
+            </Box>
+            <HeroResumeExample />
           </Box>
         </Container>
       </Box>
@@ -368,10 +590,9 @@ export const HomePageView = ({ userName }: { userName: string | null }) => {
             <Box
               key={feature.title}
               sx={(theme) => ({
-                p: 3,
-                borderRadius: "24px",
-                bgcolor: "background.paper",
-                border: `1px solid ${theme.palette.divider}`,
+                p: 3.5,
+                borderRadius: "8px",
+                ...glassSurface(theme.palette.mode),
                 transition: "transform 0.2s ease, box-shadow 0.2s ease",
                 "&:hover": {
                   transform: "translateY(-4px)",
@@ -539,10 +760,9 @@ export const HomePageView = ({ userName }: { userName: string | null }) => {
               <Box
                 key={item.title}
                 sx={(theme) => ({
-                  p: 3,
-                  borderRadius: "24px",
-                  bgcolor: "background.paper",
-                  border: `1px solid ${theme.palette.divider}`,
+                  p: 3.5,
+                  borderRadius: "8px",
+                  ...glassSurface(theme.palette.mode),
                 })}
               >
                 <Icon icon={item.icon} width={36} height={36} />
@@ -565,8 +785,8 @@ export const HomePageView = ({ userName }: { userName: string | null }) => {
           textAlign: "center",
           background:
             theme.palette.mode === "dark"
-              ? "linear-gradient(135deg, rgba(174,0,255,0.16), rgba(255,140,40,0.12))"
-              : "linear-gradient(135deg, rgba(174,0,255,0.1), rgba(255,140,40,0.14))",
+              ? "linear-gradient(180deg, rgba(196,181,253,0.14), transparent)"
+              : "linear-gradient(180deg, rgba(109,40,217,0.08), rgba(196,181,253,0.16))",
         })}
       >
         <Typography component="h2" variant="h4" sx={{ mb: 1.5 }}>

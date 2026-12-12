@@ -1,6 +1,7 @@
 "use client";
 
 import { Button, Paper, Typography, Box } from "@mui/material";
+import { glassSurface } from "@/app/theme/createAppTheme";
 import { Icon } from "@iconify/react";
 import { OnboardingStep } from "./steps";
 
@@ -139,17 +140,18 @@ export const OnboardingCoachCard = ({
 
   return (
     <Paper
-      elevation={8}
+      elevation={0}
       data-testid="OnboardingCoachCard"
-      sx={{
+      sx={(theme) => ({
         width: { xs: "calc(100vw - 32px)", sm: 420 },
         maxWidth: "calc(100vw - 32px)",
         maxHeight: "calc(100dvh - 32px)",
         overflow: "auto",
         p: 2.5,
-        borderRadius: 3,
+        borderRadius: "10px",
         boxSizing: "border-box",
-      }}
+        ...glassSurface(theme.palette.mode, "overlay", theme.chromeTone),
+      })}
     >
       {instructions}
       {actions}

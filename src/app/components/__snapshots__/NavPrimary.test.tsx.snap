@@ -7,7 +7,7 @@ exports[`NavPrimary Component matches snapshot when logged in 1`] = `
   >
     <button
       aria-label="menu"
-      class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorInherit MuiIconButton-edgeStart MuiIconButton-sizeMedium css-8f3wy8-MuiButtonBase-root-MuiIconButton-root"
+      class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorInherit MuiIconButton-edgeStart MuiIconButton-sizeMedium css-1ca3ap7-MuiButtonBase-root-MuiIconButton-root"
       data-testid="NavPrimaryMenuIcon"
       data-tour-id="nav-menu-button"
       tabindex="0"
@@ -36,7 +36,7 @@ exports[`NavPrimary Component matches snapshot when not logged in 1`] = `
   >
     <button
       aria-label="menu"
-      class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorInherit MuiIconButton-edgeStart MuiIconButton-sizeMedium css-8f3wy8-MuiButtonBase-root-MuiIconButton-root"
+      class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorInherit MuiIconButton-edgeStart MuiIconButton-sizeMedium css-1ca3ap7-MuiButtonBase-root-MuiIconButton-root"
       data-testid="NavPrimaryMenuIcon"
       data-tour-id="nav-menu-button"
       tabindex="0"

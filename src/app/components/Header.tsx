@@ -1,6 +1,7 @@
 "use client";
 
 import { Box } from "@mui/material";
+import { glassSurface } from "@/app/theme/createAppTheme";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { NavPrimary } from "./NavPrimary";
 import { ThemeAppearanceToggle } from "./ThemeAppearanceToggle";
@@ -12,15 +13,18 @@ export const Header = () => {
     <Box
       component="header"
       sx={(theme) => ({
-        backgroundColor:
-          theme.palette.mode === "dark" ? "rgba(20, 17, 24, 0.72)" : "rgba(255, 248, 243, 0.78)",
-        backdropFilter: "blur(16px)",
+        ...glassSurface(theme.palette.mode, "overlay", theme.chromeTone),
+        borderRadius: 0,
+        borderLeft: "none",
+        borderRight: "none",
+        borderTop: "none",
         position: "sticky",
         zIndex: 9,
         top: 0,
         left: 0,
         width: "100%",
-        mb: 2,
+        py: 0.5,
+        mb: 0,
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
