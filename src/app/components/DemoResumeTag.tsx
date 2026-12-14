@@ -9,10 +9,11 @@ export const DemoResumeChip = () => (
     aria-label="Demo resume"
     data-testid="demo-resume-tag"
     sx={{
-      bgcolor: appBrand.orange,
-      color: "#2A2430",
+      bgcolor: appBrand.purple,
+      color: "#FFFFFF",
+      borderRadius: "6px",
       fontWeight: 600,
-      "& .MuiChip-label": { color: "#2A2430" },
+      "& .MuiChip-label": { color: "#FFFFFF" },
     }}
   />
 );

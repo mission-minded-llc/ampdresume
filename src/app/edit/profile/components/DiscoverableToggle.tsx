@@ -44,7 +44,7 @@ export function DiscoverableToggle({ enabled }: { enabled: boolean }) {
       sx={(theme) => ({
         mb: 4,
         p: 2,
-        borderRadius: "16px",
+        borderRadius: "8px",
         border: `1px solid ${checked ? theme.palette.success.main : theme.palette.divider}`,
         bgcolor: checked ? alpha(theme.palette.success.main, 0.12) : undefined,
         width: { xs: "100%", sm: 360 },

@@ -3,10 +3,10 @@
 exports[`Footer component matches snapshot for regular page 1`] = `
 <div>
   <footer
-    class="MuiBox-root css-1a17j7g"
+    class="MuiBox-root css-1iqxxh3"
   >
     <div
-      class="MuiBox-root css-1a8n5hv"
+      class="MuiBox-root css-4hcr0q"
     >
       <a
         class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1orsvah-MuiTypography-root-MuiLink-root"
@@ -47,10 +47,10 @@ exports[`Footer component matches snapshot for regular page 1`] = `
 exports[`Footer component matches snapshot for resume page 1`] = `
 <div>
   <footer
-    class="MuiBox-root css-104kqs6"
+    class="MuiBox-root css-1aef4cp"
   >
     <div
-      class="MuiBox-root css-1a8n5hv"
+      class="MuiBox-root css-4hcr0q"
     >
       <a
         class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1orsvah-MuiTypography-root-MuiLink-root"

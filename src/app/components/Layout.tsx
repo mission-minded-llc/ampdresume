@@ -20,7 +20,8 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
   const { themeAppearance } = useContext(ThemeAppearanceContext);
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const theme = createAppTheme(themeAppearance);
+  const isDocumentPage = pathname.startsWith("/r/") || pathname.startsWith("/demo/");
+  const theme = createAppTheme(themeAppearance, isDocumentPage ? "neutral" : "brand");
 
   return (
     <AppRouterCacheProvider>
@@ -32,21 +33,28 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
               <NavPrimaryProvider>
                 <OnboardingProvider>
                   <Box
-                    sx={{
+                    sx={(theme) => ({
                       display: "flex",
                       flexDirection: "column",
                       minHeight: "100vh",
                       overflowX: "clip",
-                    }}
+                      backgroundColor: theme.palette.background.default,
+                      backgroundImage: isDocumentPage
+                        ? "none"
+                        : theme.palette.mode === "dark"
+                          ? "radial-gradient(ellipse 80% 42% at 0% 0%, rgba(196,181,253,0.16), transparent 52%), radial-gradient(ellipse 48% 32% at 100% 0%, rgba(109,40,217,0.2), transparent 48%)"
+                          : "radial-gradient(ellipse 80% 42% at 0% 0%, rgba(109,40,217,0.12), transparent 54%), radial-gradient(ellipse 46% 34% at 100% 6%, rgba(196,181,253,0.45), transparent 52%)",
+                    })}
                   >
                     <Header />
                     <Container
                       maxWidth={isHome ? false : "lg"}
                       disableGutters={isHome}
-                      sx={(theme) => ({
-                        backgroundColor: theme.palette.background.default,
+                      sx={{
+                        backgroundColor: "transparent",
                         flex: 1,
-                      })}
+                        py: isHome || isDocumentPage ? 0 : { xs: 3, sm: 5 },
+                      }}
                     >
                       {children}
                     </Container>

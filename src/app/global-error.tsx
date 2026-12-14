@@ -48,7 +48,7 @@ export default function GlobalError({ error }: { error: Error & { digest?: strin
                 message{" "}
                 <a
                   href="mailto:contact@ampdresume.com"
-                  style={{ color: "orange", textDecoration: "none" }}
+                  style={{ color: "#C4B5FD", textDecoration: "none" }}
                 >
                   contact@ampdresume.com
                 </a>

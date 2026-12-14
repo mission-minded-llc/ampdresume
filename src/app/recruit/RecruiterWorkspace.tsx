@@ -289,7 +289,7 @@ export function RecruiterWorkspace({ profile: initialProfile }: Props) {
                       sx={(theme) => ({
                         mb: 1.5,
                         p: 2,
-                        borderRadius: "16px",
+                        borderRadius: "8px",
                         border: `1px solid ${theme.palette.divider}`,
                       })}
                     >

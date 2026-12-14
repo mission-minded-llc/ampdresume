@@ -18,7 +18,7 @@ describe("DemoResumeChip", () => {
 
     expect(screen.getByTestId("demo-resume-tag")).toHaveTextContent("Demo");
     expect(screen.getByTestId("demo-resume-tag")).toHaveStyle({
-      backgroundColor: appBrand.orange,
+      backgroundColor: appBrand.purple,
     });
   });
 });

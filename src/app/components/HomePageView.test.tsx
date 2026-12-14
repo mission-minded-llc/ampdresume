@@ -40,11 +40,20 @@ describe("HomePageView", () => {
       "href",
       "#example-resumes",
     );
+    expect(getAllByRole("link", { name: "Hiring? Search the resume pool" })).toHaveLength(2);
+    expect(getAllByRole("link", { name: "Hiring? Search the resume pool" })[0]).toHaveAttribute(
+      "href",
+      "/recruit",
+    );
     expect(getByRole("tablist", { name: "Sample resumes" })).toBeInTheDocument();
     expect(getAllByRole("tab")).toHaveLength(VERTICAL_DEMO_GROUPS.length + 1);
     expect(getByRole("tab", { name: "Literary" })).toHaveAttribute("aria-selected", "false");
     expect(getByRole("tab", { name: "Software" })).toHaveAttribute("aria-selected", "true");
     expect(getByRole("heading", { name: "Software & Technology" })).toBeInTheDocument();
+    expect(getByRole("link", { name: "View Maya Chen's example resume" })).toHaveAttribute(
+      "href",
+      "/r/maya-chen",
+    );
     expect(getByRole("link", { name: "Maya Chen" })).toHaveAttribute("href", "/r/maya-chen");
     expect(getByRole("link", { name: "Maya Chen" })).toHaveAttribute("target", "_self");
     expect(getByRole("link", { name: "Cole Brennan" })).toHaveAttribute("href", "/r/cole-brennan");

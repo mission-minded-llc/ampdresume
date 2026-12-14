@@ -11,7 +11,7 @@ exports[`SectionTitle renders correctly with the provided title 1`] = `
       Test Title
     </h1>
     <div
-      class="MuiBox-root css-8mecpk"
+      class="MuiBox-root css-mexxnr"
     />
   </div>
 </div>

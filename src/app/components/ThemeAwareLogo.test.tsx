@@ -1,6 +1,7 @@
 import "@testing-library/jest-dom";
 import { render } from "@testing-library/react";
 import { createTheme, ThemeProvider } from "@mui/material";
+import { appBrand } from "@/app/theme/createAppTheme";
 import { ThemeAwareLogo } from "./ThemeAwareLogo";
 import { expect } from "@jest/globals";
 
@@ -27,8 +28,7 @@ describe("ThemeAwareLogo", () => {
     const pathsWithBlackFill = Array.from(paths).filter((p) => p.getAttribute("fill") === "black");
     expect(pathsWithBlackFill.length).toBeGreaterThan(0);
 
-    // Light mode uses #F2D7FF for layered "A" shape backgrounds
-    const pathsWithLightBg = Array.from(paths).filter((p) => p.getAttribute("fill") === "#F2D7FF");
+    const pathsWithLightBg = Array.from(paths).filter((p) => p.getAttribute("fill") === "#EDE9FE");
     expect(pathsWithLightBg.length).toBeGreaterThan(0);
   });
 
@@ -38,9 +38,16 @@ describe("ThemeAwareLogo", () => {
     const pathsWithWhiteFill = Array.from(paths).filter((p) => p.getAttribute("fill") === "white");
     expect(pathsWithWhiteFill.length).toBeGreaterThan(0);
 
-    // Dark mode uses dark grays for layered "A" shape backgrounds
-    const pathsWithDarkBg = Array.from(paths).filter((p) => p.getAttribute("fill") === "#4B4B4B");
+    const pathsWithDarkBg = Array.from(paths).filter((p) => p.getAttribute("fill") === "#3A334C");
     expect(pathsWithDarkBg.length).toBeGreaterThan(0);
+  });
+
+  it("keeps the lightning bolts orange", () => {
+    const { container } = renderWithTheme("light");
+    const stops = Array.from(container.querySelectorAll("stop")).map((stop) =>
+      stop.getAttribute("stop-color"),
+    );
+    expect(stops).toEqual([appBrand.boltGlow, appBrand.bolt, appBrand.bolt, appBrand.boltGlow]);
   });
 
   it("renders within a Box with full width styling", () => {

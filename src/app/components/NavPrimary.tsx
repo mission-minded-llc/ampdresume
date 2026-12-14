@@ -15,12 +15,25 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import Typography from "@mui/material/Typography";
 import { Icon } from "@iconify/react";
+import { alpha, Theme } from "@mui/material/styles";
+import { glassSurface } from "@/app/theme/createAppTheme";
 import { MuiLink } from "@/components/MuiLink";
 import { useIsLoggedIn } from "@/hooks/useIsLoggedIn";
-import { ThemeAppearanceToggle } from "./ThemeAppearanceToggle";
 import { themeDefinitions } from "@/theme";
+import { ThemeAppearanceToggle } from "./ThemeAppearanceToggle";
 import { useOnboarding } from "./onboarding/OnboardingContext";
 import { useNavPrimary } from "./onboarding/NavPrimaryContext";
+
+/**
+ * Translucent wash for the active or hovered navigation row.
+ * Follows the chrome primary color, so resume pages stay gray.
+ *
+ * @param theme Active app theme.
+ * @returns A background color for the row.
+ */
+function navRowWash(theme: Theme) {
+  return alpha(theme.palette.primary.main, theme.palette.mode === "dark" ? 0.16 : 0.08);
+}
 
 /**
  * The primary navigation component for the application. This nav is shared
@@ -45,8 +58,7 @@ export const NavPrimary = () => {
   const highlightFillSx = (id: "edit-resume-section" | "import-pdf" | "recruiter-workspace") =>
     highlightId === id
       ? {
-          bgcolor: (theme: { palette: { mode: string } }) =>
-            theme.palette.mode === "dark" ? "rgba(255, 140, 40, 0.16)" : "rgba(255, 140, 40, 0.1)",
+          bgcolor: (theme: Theme) => navRowWash(theme),
         }
       : undefined;
 
@@ -113,14 +125,9 @@ export const NavPrimary = () => {
         aria-current={selected ? "page" : undefined}
         sx={(theme) => ({
           color: "inherit",
-          backgroundColor: selected
-            ? theme.palette.mode === "dark"
-              ? "rgba(174, 0, 255, 0.18)"
-              : "rgba(174, 0, 255, 0.08)"
-            : undefined,
+          backgroundColor: selected ? navRowWash(theme) : undefined,
           "&:hover": {
-            backgroundColor:
-              theme.palette.mode === "dark" ? "rgba(174, 0, 255, 0.18)" : "rgba(174, 0, 255, 0.08)",
+            backgroundColor: navRowWash(theme),
             borderRight: `4px solid ${theme.palette.secondary.main}`,
             "& .MuiListItemIcon-root": {
               color: "inherit",
@@ -166,8 +173,7 @@ export const NavPrimary = () => {
         sx={(theme) => ({
           pl: 4,
           "&:hover": {
-            backgroundColor:
-              theme.palette.mode === "dark" ? "rgba(174, 0, 255, 0.18)" : "rgba(174, 0, 255, 0.08)",
+            backgroundColor: navRowWash(theme),
             borderRight: `4px solid ${theme.palette.secondary.main}`,
           },
         })}
@@ -200,8 +206,7 @@ export const NavPrimary = () => {
       sx={(theme) => ({
         cursor: "pointer",
         "&:hover": {
-          backgroundColor:
-            theme.palette.mode === "dark" ? "rgba(174, 0, 255, 0.18)" : "rgba(174, 0, 255, 0.08)",
+          backgroundColor: navRowWash(theme),
           borderRight: `4px solid ${theme.palette.secondary.main}`,
         },
       })}
@@ -227,15 +232,13 @@ export const NavPrimary = () => {
         sx={(theme) => ({
           mt: 1,
           ml: 1,
-          backgroundColor: theme.palette.background.paper,
-          borderRadius: 2.5,
-          boxShadow: theme.shadows[1],
+          ...glassSurface(theme.palette.mode, "overlay", theme.chromeTone),
+          borderRadius: "8px",
           zIndex: highlightId === "nav-menu-button" ? 1400 : undefined,
           position: highlightId === "nav-menu-button" ? "relative" : undefined,
           [theme.breakpoints.down("sm")]: {
             mt: 1,
             mr: 1,
-            backgroundColor: theme.palette.background.paper,
           },
         })}
       >
@@ -401,10 +404,7 @@ export const NavPrimary = () => {
                   sx={(theme) => ({
                     cursor: "pointer",
                     "&:hover": {
-                      backgroundColor:
-                        theme.palette.mode === "dark"
-                          ? "rgba(174, 0, 255, 0.18)"
-                          : "rgba(174, 0, 255, 0.08)",
+                      backgroundColor: navRowWash(theme),
                       borderRight: `4px solid ${theme.palette.secondary.main}`,
                     },
                   })}
