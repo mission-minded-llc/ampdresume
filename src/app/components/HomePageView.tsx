@@ -83,7 +83,7 @@ const features = [
     body: "Build your resume and keep it live on the web — no hosting bill, no domain wrangling.",
   },
   {
-    icon: "fluent-color:cursor-click-20",
+    icon: "fluent-color:search-visual-16",
     title: "Made to be explored",
     body: "Reviewers can open projects, skills, and history instead of skimming a flat PDF.",
   },
@@ -93,7 +93,7 @@ const features = [
     body: "Keep one source of truth and download a PDF whenever a job application asks for a file.",
   },
   {
-    icon: "fluent-color:globe-16",
+    icon: "fluent-color:globe-20",
     title: "Skip the personal site",
     body: "A professional link you can share anywhere — without maintaining a website.",
   },
