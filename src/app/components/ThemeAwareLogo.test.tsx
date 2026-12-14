@@ -1,6 +1,7 @@
 import "@testing-library/jest-dom";
 import { render } from "@testing-library/react";
 import { createTheme, ThemeProvider } from "@mui/material";
+import { appBrand } from "@/app/theme/createAppTheme";
 import { ThemeAwareLogo } from "./ThemeAwareLogo";
 import { expect } from "@jest/globals";
 
@@ -39,6 +40,14 @@ describe("ThemeAwareLogo", () => {
 
     const pathsWithDarkBg = Array.from(paths).filter((p) => p.getAttribute("fill") === "#3A334C");
     expect(pathsWithDarkBg.length).toBeGreaterThan(0);
+  });
+
+  it("keeps the lightning bolts orange", () => {
+    const { container } = renderWithTheme("light");
+    const stops = Array.from(container.querySelectorAll("stop")).map((stop) =>
+      stop.getAttribute("stop-color"),
+    );
+    expect(stops).toEqual([appBrand.boltGlow, appBrand.bolt, appBrand.bolt, appBrand.boltGlow]);
   });
 
   it("renders within a Box with full width styling", () => {

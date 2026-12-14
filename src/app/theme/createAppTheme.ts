@@ -6,6 +6,8 @@ export const appBrand = {
   lavender: "#EDE9FE",
   canvas: "#F7F6FC",
   ink: "#1C1726",
+  bolt: "#FF8C28",
+  boltGlow: "#FFEE00",
 } as const;
 
 /** Brand chrome for the product, or a white and gray frame around a resume. */

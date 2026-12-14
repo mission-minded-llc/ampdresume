@@ -6,7 +6,7 @@ import { Box, Button, Chip, Container, Tab, Tabs, Theme, Typography } from "@mui
 import ChevronRight from "@mui/icons-material/ChevronRight";
 import { visuallyHidden } from "@mui/utils";
 import { Icon } from "@iconify/react";
-import { glassSurface } from "@/app/theme/createAppTheme";
+import { appBrand, glassSurface } from "@/app/theme/createAppTheme";
 import { MuiLink } from "@/components/MuiLink";
 import { LITERARY_DEMOS } from "@/constants/literaryDemos";
 import { VERTICAL_DEMO_GROUPS } from "@/constants/verticalDemos";
@@ -391,6 +391,11 @@ const HeroResumeExample = () => {
   );
 };
 
+/**
+ * Shows a job application form with the resume link called out in the bolt orange.
+ *
+ * @returns A decorative application mock.
+ */
 const JobApplicationMock = () => (
   <Box
     aria-hidden="true"
@@ -439,9 +444,9 @@ const JobApplicationMock = () => (
           py: 1.1,
           borderRadius: "8px",
           border: "1px solid",
-          borderColor: "primary.main",
+          borderColor: appBrand.bolt,
           bgcolor: (theme) =>
-            theme.palette.mode === "dark" ? "rgba(196,181,253,0.12)" : "rgba(109,40,217,0.08)",
+            theme.palette.mode === "dark" ? "rgba(255,140,40,0.16)" : "rgba(255,140,40,0.12)",
           fontWeight: 650,
           display: "flex",
           alignItems: "center",
@@ -449,8 +454,26 @@ const JobApplicationMock = () => (
           gap: 1,
         }}
       >
-        <span>ampdresume.com/r/you</span>
-        <Chip size="small" label="this one" color="primary" />
+        <Box
+          component="span"
+          sx={(theme) => ({
+            color: theme.palette.mode === "dark" ? appBrand.bolt : "#C2410C",
+            fontWeight: 750,
+          })}
+        >
+          ampdresume.com/r/you
+        </Box>
+        <Chip
+          size="small"
+          label="this one"
+          sx={{
+            bgcolor: appBrand.bolt,
+            color: appBrand.ink,
+            fontWeight: 750,
+            backgroundImage: `linear-gradient(135deg, ${appBrand.boltGlow} 0%, ${appBrand.bolt} 72%)`,
+            "& .MuiChip-label": { color: appBrand.ink, fontWeight: 750 },
+          }}
+        />
       </Box>
     </Box>
   </Box>

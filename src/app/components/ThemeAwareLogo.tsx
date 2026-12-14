@@ -2,7 +2,15 @@
 
 import { Box } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
+import { appBrand } from "@/app/theme/createAppTheme";
 
+/**
+ * Renders the Amp'd Resume wordmark. Wordmark colors follow light and dark mode, and the lightning bolts stay the original orange.
+ *
+ * @param maxWidth Caps how wide the logo can grow.
+ * @param hideDomain Omits the .com mark and crops the viewBox to the wordmark.
+ * @returns The theme-aware logo.
+ */
 export const ThemeAwareLogo = ({
   maxWidth = "100vw",
   hideDomain = false,
@@ -146,8 +154,8 @@ export const ThemeAwareLogo = ({
             y2="80.7629"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stopColor="#DDD6FE" />
-            <stop offset="1" stopColor="#7C3AED" />
+            <stop stopColor={appBrand.boltGlow} />
+            <stop offset="1" stopColor={appBrand.bolt} />
           </linearGradient>
           <linearGradient
             id="paint1_linear_45_4"
@@ -157,8 +165,8 @@ export const ThemeAwareLogo = ({
             y2="56.2275"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stopColor="#7C3AED" />
-            <stop offset="1" stopColor="#DDD6FE" />
+            <stop stopColor={appBrand.bolt} />
+            <stop offset="1" stopColor={appBrand.boltGlow} />
           </linearGradient>
         </defs>
       </svg>
