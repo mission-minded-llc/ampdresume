@@ -17,11 +17,11 @@ exports[`Page renders correctly for authenticated users 1`] = `
           Profile
         </h1>
         <div
-          class="MuiBox-root css-8mecpk"
+          class="MuiBox-root css-mexxnr"
         />
       </div>
       <div
-        class="MuiBox-root css-3vaezx"
+        class="MuiBox-root css-7x4dlm"
       >
         <label
           class="MuiFormControlLabel-root MuiFormControlLabel-labelPlacementEnd css-19opgx6-MuiFormControlLabel-root"
