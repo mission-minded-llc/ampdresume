@@ -17,7 +17,9 @@ describe("SignInPage", () => {
     const page = await SignInPage({ searchParams: Promise.resolve({}) });
     const { getByText } = render(page);
     expect(getByText("Mocked SignIn Component")).toBeInTheDocument();
-    expect(SignIn).toHaveBeenCalledWith({ destination: "resume" }, undefined);
+    expect(jest.mocked(SignIn).mock.calls.map(([props]) => props)).toEqual([
+      { destination: "resume" },
+    ]);
   });
 
   it("opens the hiring desk after sign-in when that was the requested path", async () => {
@@ -25,7 +27,9 @@ describe("SignInPage", () => {
       searchParams: Promise.resolve({ callbackUrl: "/recruit" }),
     });
     render(page);
-    expect(SignIn).toHaveBeenCalledWith({ destination: "recruit" }, undefined);
+    expect(jest.mocked(SignIn).mock.calls.map(([props]) => props)).toEqual([
+      { destination: "recruit" },
+    ]);
   });
 
   it("ignores a callback that leaves the site", async () => {
@@ -33,6 +37,8 @@ describe("SignInPage", () => {
       searchParams: Promise.resolve({ callbackUrl: "https://example.com" }),
     });
     render(page);
-    expect(SignIn).toHaveBeenCalledWith({ destination: "resume" }, undefined);
+    expect(jest.mocked(SignIn).mock.calls.map(([props]) => props)).toEqual([
+      { destination: "resume" },
+    ]);
   });
 });
